@@ -5,6 +5,7 @@ from sqlalchemy import (
 from sqlalchemy.sql import func
 from app.database import Base
 
+
 class Kullanici(Base):
     __tablename__ = "Kullanicilar"
     KullaniciId = Column(Integer, primary_key=True, index=True)
@@ -15,7 +16,7 @@ class Kullanici(Base):
     UzmanlikAlani = Column(String(100), nullable=True)
     Telefon = Column(String(20), nullable=True)
     AktifMi = Column(Boolean, default=True, nullable=False)
-    OlusturmaTarihi = Column(DateTime, server_default=func.sysdatetime())
+    OlusturmaTarihi = Column(DateTime, server_default=func.now())
 
 class TedaviKatalogu(Base):
     __tablename__ = "TedaviKatalogu"
@@ -33,7 +34,7 @@ class Hasta(Base):
     AdSoyad = Column(String(100), nullable=False)
     Telefon = Column(String(20), nullable=False)
     KVKKOnayi = Column(Boolean, default=True, nullable=False)
-    KayitTarihi = Column(DateTime, server_default=func.sysdatetime())
+    KayitTarihi = Column(DateTime, server_default=func.now())
 
 class RandevuTalebi(Base):
     __tablename__ = "RandevuTalepleri"
@@ -46,7 +47,7 @@ class RandevuTalebi(Base):
     RandevuTarihi = Column(Date, nullable=True)
     BaslangicSaati = Column(Time, nullable=True)
     Durum = Column(String(20), default="BEKLIYOR", nullable=False)
-    TalepTarihi = Column(DateTime, server_default=func.sysdatetime())
+    TalepTarihi = Column(DateTime, server_default=func.now())
     IslemYapanId = Column(Integer, ForeignKey("Kullanicilar.KullaniciId"), nullable=True)
 
 class Randevu(Base):
@@ -61,7 +62,7 @@ class Randevu(Base):
     Durum = Column(String(20), default="PLANLANDI", nullable=False)
     Notlar = Column(String(500), nullable=True)
     OlusturanId = Column(Integer, ForeignKey("Kullanicilar.KullaniciId"), nullable=False)
-    OlusturmaTarihi = Column(DateTime, server_default=func.sysdatetime())
+    OlusturmaTarihi = Column(DateTime, server_default=func.now())
 
 class HastaIslemi(Base):
     __tablename__ = "HastaIslemleri"
@@ -73,7 +74,7 @@ class HastaIslemi(Base):
     DisNumarasi = Column(SmallInteger, nullable=True)
     KlinikNotlar = Column(Text, nullable=True)
     ToplamTutar = Column(Numeric(10, 2), default=0, nullable=False)
-    IslemTarihi = Column(DateTime, server_default=func.sysdatetime())
+    IslemTarihi = Column(DateTime, server_default=func.now())
 
 class HastaFotografi(Base):
     __tablename__ = "HastaFotograflari"
@@ -84,7 +85,7 @@ class HastaFotografi(Base):
     DosyaYolu = Column(String(500), nullable=False)
     FotografTipi = Column(String(30), default="INTRAORAL", nullable=False)
     YukleyenId = Column(Integer, ForeignKey("Kullanicilar.KullaniciId"), nullable=False)
-    YuklemeTarihi = Column(DateTime, server_default=func.sysdatetime())
+    YuklemeTarihi = Column(DateTime, server_default=func.now())
 
 class Odeme(Base):
     __tablename__ = "Odemeler"
@@ -94,7 +95,7 @@ class Odeme(Base):
     OdenenTutar = Column(Numeric(10, 2), default=0, nullable=False)
     OdemeDurumu = Column(String(20), nullable=False)  # ODENDI, KISMI, BEKLIYOR
     OdemeYontemi = Column(String(20), nullable=True)  # NAKIT, KREDI_KARTI, HAVALE
-    OdemeTarihi = Column(DateTime, server_default=func.sysdatetime())
+    OdemeTarihi = Column(DateTime, server_default=func.now())
     KaydedenId = Column(Integer, ForeignKey("Kullanicilar.KullaniciId"), nullable=False)
 
 class DenetimLogu(Base):
@@ -105,4 +106,4 @@ class DenetimLogu(Base):
     HedefTablo = Column(String(50), nullable=False)
     HedefId = Column(String(50), nullable=True)
     IPAdresi = Column(String(45), nullable=True)
-    OlusturmaTarihi = Column(DateTime, server_default=func.sysdatetime())
+    OlusturmaTarihi = Column(DateTime, server_default=func.now())
