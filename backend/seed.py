@@ -1,11 +1,20 @@
 from app.database import SessionLocal
-from app.models import Kullanici
+from app.models import Kullanici, TedaviKatalogu
 from app.security import hash_password
 
-def seed_users():
+
+def seed_all():
     db = SessionLocal()
     try:
         ornek_kullanicilar = [
+            {
+                "KullaniciAdi": "admin",
+                "SifreHash": hash_password("admin123"),
+                "AdSoyad": "Sistem Yöneticisi",
+                "Rol": "ADMIN",
+                "UzmanlikAlani": None,
+                "Telefon": "05550000000",
+            },
             {
                 "KullaniciAdi": "dr.ahmet",
                 "SifreHash": hash_password("doktor123"),
@@ -52,10 +61,30 @@ def seed_users():
             mevcut = db.query(Kullanici).filter(Kullanici.KullaniciAdi == u["KullaniciAdi"]).first()
             if not mevcut:
                 db.add(Kullanici(**u))
+
+        ornek_tedaviler = [
+            {"TedaviAdi": "Diş Muayenesi ve Röntgen", "Aciklama": "Dijital röntgen ve detaylı ağız içi muayene.", "VarsayilanUcret": 500, "SureDakika": 20},
+            {"TedaviAdi": "Diş Taşı Temizliği", "Aciklama": "Ultrasonik detertraj ve polisaj ile profesyonel temizlik.", "VarsayilanUcret": 1500, "SureDakika": 30},
+            {"TedaviAdi": "Kompozit Dolgu", "Aciklama": "Çürük temizliği ve diş renginde estetik dolgu.", "VarsayilanUcret": 2000, "SureDakika": 30},
+            {"TedaviAdi": "Kanal Tedavisi", "Aciklama": "Endodontik kök kanal temizliği ve dolgusu.", "VarsayilanUcret": 3500, "SureDakika": 45},
+            {"TedaviAdi": "İmplant Tedavisi", "Aciklama": "Eksik dişler için titanyum implant uygulaması.", "VarsayilanUcret": 18000, "SureDakika": 60},
+            {"TedaviAdi": "Zirkonyum Kaplama", "Aciklama": "Doğal görünümlü estetik zirkonyum porselen kaplama.", "VarsayilanUcret": 6500, "SureDakika": 45},
+            {"TedaviAdi": "Diş Beyazlatma", "Aciklama": "Ofis tipi lazer destekli güvenli diş beyazlatma.", "VarsayilanUcret": 4500, "SureDakika": 45},
+            {"TedaviAdi": "Şeffaf Plak Tedavisi", "Aciklama": "Telsiz, çıkarılabilir şeffaf plaklarla diş hizalama.", "VarsayilanUcret": 35000, "SureDakika": 30},
+            {"TedaviAdi": "Ortodonti (Diş Teli)", "Aciklama": "Çapraşık dişler için sabit braket ortodonti tedavisi.", "VarsayilanUcret": 28000, "SureDakika": 45},
+            {"TedaviAdi": "20'lik Diş Çekimi", "Aciklama": "Gömülü veya yarı gömülü yirmilik diş cerrahi çekimi.", "VarsayilanUcret": 3000, "SureDakika": 40},
+            {"TedaviAdi": "Çocuk Diş Hekimliği (Pedodonti)", "Aciklama": "Süt dişi bakımı ve çocuklara özel koruyucu tedaviler.", "VarsayilanUcret": 1200, "SureDakika": 30},
+        ]
+
+        for t in ornek_tedaviler:
+            mevcut = db.query(TedaviKatalogu).filter(TedaviKatalogu.TedaviAdi == t["TedaviAdi"]).first()
+            if not mevcut:
+                db.add(TedaviKatalogu(**t))
+
         db.commit()
-        print("İnci Diş Kliniği personel hesapları güncellendi.")
     finally:
         db.close()
 
+
 if __name__ == "__main__":
-    seed_users()
+    seed_all()

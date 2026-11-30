@@ -12,6 +12,9 @@ from app.routers import public, sekreter, doktor, muhasebe, admin
 # Tabloları otomatik oluştur (Render'daki yeni veritabanı için)
 Base.metadata.create_all(bind=engine)
 
+from seed import seed_all
+seed_all()
+
 app = FastAPI(title="İnci Diş Kliniği API (DentFlow)", version="1.0.0")
 
 app.add_middleware(
